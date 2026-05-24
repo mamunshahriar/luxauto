@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LuxAuto — The future of luxury automotive. Discover, customize, and pre-order the world's most extraordinary vehicles." />
+  <meta name="keywords" content="luxury cars, sports cars, electric vehicles, pre-order, car customization" />
+  <title>LuxAuto — Drive The Future</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Syne:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════ PRELOADER ═══════════════════════ -->
+  <div id="preloader" class="preloader">
+    <div class="preloader__inner">
+      <div class="preloader__logo">LUX<span>AUTO</span></div>
+      <div class="preloader__bar-wrap">
+        <div class="preloader__bar"></div>
+      </div>
+      <div class="preloader__text">INITIALIZING EXPERIENCE</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ CURSOR ═══════════════════════ -->
+  <div id="cursor" class="cursor"></div>
+  <div id="cursor-follower" class="cursor-follower"></div>
+
+  <!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+  <nav id="navbar" class="navbar">
+    <div class="navbar__brand">
+      <span class="navbar__logo">LUX<span>AUTO</span></span>
+    </div>
+    <ul class="navbar__links">
+      <li><a href="#collection" class="nav-link">Collection</a></li>
+      <li><a href="#customize" class="nav-link">Customize</a></li>
+      <li><a href="#preorder" class="nav-link">Pre-Order</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="navbar__actions">
+      <button id="search-btn" class="icon-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button id="wishlist-btn" class="icon-btn" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span id="wishlist-count" class="badge">0</span>
+      </button>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+        <span class="theme-toggle__icon theme-toggle__sun">☀</span>
+        <span class="theme-toggle__icon theme-toggle__moon">◑</span>
+      </button>
+      <button id="compare-btn" class="btn btn--outline btn--sm">Compare <span id="compare-count" class="badge">0</span></button>
+    </div>
+    <button id="nav-hamburger" class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="mobile-menu">
+    <ul>
+      <li><a href="#collection" class="nav-link">Collection</a></li>
+      <li><a href="#customize" class="nav-link">Customize</a></li>
+      <li><a href="#preorder" class="nav-link">Pre-Order</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════ SEARCH OVERLAY ═══════════════════════ -->
+  <div id="search-overlay" class="search-overlay">
+    <button id="search-close" class="search-overlay__close">✕</button>
+    <div class="search-overlay__inner">
+      <h2 class="search-overlay__title">Find Your Dream Car</h2>
+      <div class="search-overlay__field">
+        <input type="text" id="search-input" placeholder="Search by brand, model, or price..." autocomplete="off" />
+        <button id="search-exec-btn" class="btn btn--primary">Search</button>
+      </div>
+      <div class="search-overlay__filters">
+        <select id="filter-brand">
+          <option value="">All Brands</option>
+          <option value="apex">Apex</option>
+          <option value="vortex">Vortex</option>
+          <option value="nova">Nova</option>
+          <option value="eclipse">Eclipse</option>
+        </select>
+        <select id="filter-type">
+          <option value="">All Types</option>
+          <option value="electric">Electric</option>
+          <option value="hybrid">Hybrid</option>
+          <option value="supercar">Supercar</option>
+          <option value="suv">SUV</option>
+        </select>
+        <select id="filter-price">
+          <option value="">Any Price</option>
+          <option value="under200">Under $200K</option>
+          <option value="200to500">$200K – $500K</option>
+          <option value="over500">Over $500K</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ HERO ═══════════════════════ -->
+  <section id="hero" class="hero">
+    <canvas id="particles-canvas" class="hero__particles"></canvas>
+    <div class="hero__bg-gradient"></div>
+
+    <div class="hero__content" data-reveal>
+      <div class="hero__tag">NEW ERA OF AUTOMOTIVE LUXURY</div>
+      <h1 class="hero__heading">
+        Drive<br/>
+        <span class="hero__heading--accent">Beyond</span><br/>
+        Tomorrow
+      </h1>
+      <p class="hero__sub">Experience the pinnacle of engineering meets artistry. Every curve calculated. Every moment electrified.</p>
+      <div class="hero__cta">
+        <a href="#collection" class="btn btn--primary btn--lg">
+          <span>Explore Collection</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <button class="btn btn--ghost btn--lg" id="hero-video-btn">
+          <span class="btn__play">▶</span>
+          <span>Watch Film</span>
+        </button>
+      </div>
+      <div class="hero__stats">
+        <div class="hero__stat"><span class="hero__stat-num" data-count="0.8" data-suffix="s">0s</span><span class="hero__stat-label">0–60 mph</span></div>
+        <div class="hero__stat-divider"></div>
+        <div class="hero__stat"><span class="hero__stat-num" data-count="250" data-suffix="mph">0mph</span><span class="hero__stat-label">Top Speed</span></div>
+        <div class="hero__stat-divider"></div>
+        <div class="hero__stat"><span class="hero__stat-num" data-count="1200" data-suffix="hp">0hp</span><span class="hero__stat-label">Horsepower</span></div>
+      </div>
+    </div>
+
+    <div class="hero__car" data-reveal>
+      <div class="hero__car-glow"></div>
+      <!-- SVG Car Illustration -->
+      <svg class="hero__car-svg" viewBox="0 0 900 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Body -->
+        <ellipse cx="450" cy="340" rx="380" ry="22" fill="url(#shadow)" opacity="0.5"/>
+        <!-- Main body -->
+        <path d="M80 280 Q90 280 100 270 L200 200 Q250 160 350 150 L560 148 Q660 150 720 200 L800 268 Q820 280 830 280 L850 280 Q860 285 855 295 L855 310 Q850 320 840 320 L80 320 Q68 320 65 308 L65 295 Q62 285 80 280Z" fill="url(#bodyGrad)"/>
+        <!-- Roof -->
+        <path d="M200 200 Q260 130 350 118 L560 116 Q650 118 720 200Z" fill="url(#roofGrad)"/>
+        <!-- Windshield -->
+        <path d="M220 200 Q270 140 350 128 L420 126 L420 200Z" fill="url(#glassGrad)" opacity="0.7"/>
+        <!-- Rear glass -->
+        <path d="M490 126 L560 128 Q640 140 700 200 L490 200Z" fill="url(#glassGrad)" opacity="0.7"/>
+        <!-- Windows -->
+        <rect x="428" y="128" width="55" height="70" rx="2" fill="url(#glassGrad)" opacity="0.6"/>
+        <!-- Door lines -->
+        <path d="M300 200 L300 310" stroke="#ffffff15" stroke-width="1.5"/>
+        <path d="M480 148 L480 310" stroke="#ffffff15" stroke-width="1.5"/>
+        <path d="M640 200 L640 310" stroke="#ffffff15" stroke-width="1.5"/>
+        <!-- Front bumper -->
+        <path d="M830 280 Q870 282 875 295 L875 310 Q872 320 858 322 L840 322" fill="url(#bumperGrad)"/>
+        <!-- Headlights -->
+        <path d="M840 278 Q870 278 872 288 L872 296 Q870 300 862 300 L840 300" fill="url(#lightGrad)" filter="url(#glow)"/>
+        <ellipse cx="855" cy="289" rx="8" ry="6" fill="#00d4ff" opacity="0.9" filter="url(#glow)"/>
+        <!-- Rear lights -->
+        <path d="M80 278 Q60 278 58 288 L58 296 Q60 300 68 300 L80 300" fill="#ff2244" opacity="0.9" filter="url(#redglow)"/>
+        <ellipse cx="65" cy="289" rx="8" ry="6" fill="#ff2244" opacity="0.9" filter="url(#redglow)"/>
+        <!-- Wheels -->
+        <circle cx="220" cy="322" r="58" fill="#0a0a0a" stroke="#333" stroke-width="3"/>
+        <circle cx="220" cy="322" r="46" fill="url(#wheelGrad)" stroke="#555" stroke-width="2"/>
+        <circle cx="220" cy="322" r="30" fill="#1a1a1a"/>
+        <circle cx="220" cy="322" r="8" fill="#888"/>
+        <!-- Spokes -->
+        <line x1="220" y1="276" x2="220" y2="292" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+        <line x1="220" y1="352" x2="220" y2="368" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+        <line x1="174" y1="322" x2="190" y2="322" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+        <line x1="250" y1="322" x2="266" y2="322" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+        <line x1="187" y1="289" x2="199" y2="301" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+        <line x1="241" y1="343" x2="253" y2="355" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+        <line x1="187" y1="355" x2="199" y2="343" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+        <line x1="241" y1="301" x2="253" y2="289" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+
+        <circle cx="680" cy="322" r="58" fill="#0a0a0a" stroke="#333" stroke-width="3"/>
+        <circle cx="680" cy="322" r="46" fill="url(#wheelGrad)" stroke="#555" stroke-width="2"/>
+        <circle cx="680" cy="322" r="30" fill="#1a1a1a"/>
+        <circle cx="680" cy="322" r="8" fill="#888"/>
+        <line x1="680" y1="276" x2="680" y2="292" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+        <line x1="680" y1="352" x2="680" y2="368" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+        <line x1="634" y1="322" x2="650" y2="322" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+        <line x1="710" y1="322" x2="726" y2="322" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+        <line x1="647" y1="289" x2="659" y2="301" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+        <line x1="701" y1="343" x2="713" y2="355" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+        <line x1="647" y1="355" x2="659" y2="343" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+        <line x1="701" y1="301" x2="713" y2="289" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- Exhaust -->
+        <rect x="84" y="308" width="22" height="8" rx="4" fill="#444"/>
+        <rect x="110" y="308" width="22" height="8" rx="4" fill="#444"/>
+
+        <!-- Accent line -->
+        <path d="M100 250 L800 250" stroke="url(#accentLine)" stroke-width="1.5" opacity="0.6"/>
+
+        <!-- Defs -->
+        <defs>
+          <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2a2a2a"/>
+            <stop offset="100%" stop-color="#111"/>
+          </linearGradient>
+          <linearGradient id="roofGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1a1a1a"/>
+            <stop offset="100%" stop-color="#0d0d0d"/>
+          </linearGradient>
+          <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#0066ff" stop-opacity="0.1"/>
+          </linearGradient>
+          <linearGradient id="bumperGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#1a1a1a"/>
+            <stop offset="100%" stop-color="#333"/>
+          </linearGradient>
+          <linearGradient id="lightGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#002233"/>
+            <stop offset="100%" stop-color="#004466"/>
+          </linearGradient>
+          <linearGradient id="wheelGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#333"/>
+            <stop offset="100%" stop-color="#111"/>
+          </linearGradient>
+          <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="transparent"/>
+            <stop offset="20%" stop-color="#00d4ff"/>
+            <stop offset="80%" stop-color="#00d4ff"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </linearGradient>
+          <radialGradient id="shadow" cx="50%" cy="50%">
+            <stop offset="0%" stop-color="#000" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="redglow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="hero__scroll-hint">
+      <span>SCROLL</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ FEATURED SLIDER ═══════════════════════ -->
+  <section id="featured" class="section featured">
+    <div class="container">
+      <div class="section__header" data-reveal>
+        <span class="section__tag">SPOTLIGHT</span>
+        <h2 class="section__title">Featured Models</h2>
+      </div>
+      <div class="slider" id="featured-slider">
+        <div class="slider__track" id="slider-track">
+          <!-- Slider items injected by JS -->
+        </div>
+        <button class="slider__btn slider__btn--prev" id="slider-prev" aria-label="Previous">&#8592;</button>
+        <button class="slider__btn slider__btn--next" id="slider-next" aria-label="Next">&#8594;</button>
+        <div class="slider__dots" id="slider-dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ COLLECTION ═══════════════════════ -->
+  <section id="collection" class="section collection">
+    <div class="container">
+      <div class="section__header" data-reveal>
+        <span class="section__tag">OUR FLEET</span>
+        <h2 class="section__title">The Collection</h2>
+        <p class="section__sub">Handcrafted for those who refuse ordinary</p>
+      </div>
+      <div class="collection__controls" data-reveal>
+        <div class="filter-tabs" id="filter-tabs">
+          <button class="filter-tab active" data-filter="all">All</button>
+          <button class="filter-tab" data-filter="electric">Electric</button>
+          <button class="filter-tab" data-filter="hybrid">Hybrid</button>
+          <button class="filter-tab" data-filter="supercar">Supercar</button>
+          <button class="filter-tab" data-filter="suv">SUV</button>
+        </div>
+        <div class="sort-select-wrap">
+          <select id="sort-select" class="sort-select">
+            <option value="default">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="power">Horsepower</option>
+          </select>
+        </div>
+      </div>
+      <div class="car-grid" id="car-grid">
+        <!-- Cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ CAR DETAILS MODAL ═══════════════════════ -->
+  <div id="car-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <button id="modal-close" class="modal__close" aria-label="Close">✕</button>
+      <div class="modal__inner">
+        <div class="modal__gallery">
+          <div class="modal__main-img" id="modal-main-img"></div>
+          <div class="modal__thumbs" id="modal-thumbs"></div>
+          <div class="modal__360" id="modal-360">
+            <span class="modal__360-label">360° View</span>
+            <input type="range" id="rotate-slider" min="0" max="100" value="0" />
+          </div>
+        </div>
+        <div class="modal__info">
+          <div class="modal__badge" id="modal-badge"></div>
+          <h2 class="modal__title" id="modal-title"></h2>
+          <div class="modal__price" id="modal-price"></div>
+          <p class="modal__desc" id="modal-desc"></p>
+          <div class="modal__specs" id="modal-specs"></div>
+          <div class="modal__perf">
+            <h3>Performance</h3>
+            <div class="perf-bars" id="modal-perf-bars"></div>
+          </div>
+          <div class="modal__actions">
+            <button class="btn btn--primary btn--lg" id="modal-preorder-btn">Pre-Order Now</button>
+            <button class="btn btn--outline" id="modal-wishlist-btn">♡ Wishlist</button>
+            <button class="btn btn--ghost" id="modal-compare-btn">⊕ Compare</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ CUSTOMIZATION ═══════════════════════ -->
+  <section id="customize" class="section customize">
+    <div class="container">
+      <div class="section__header" data-reveal>
+        <span class="section__tag">MAKE IT YOURS</span>
+        <h2 class="section__title">Customize Your Ride</h2>
+        <p class="section__sub">Every detail. Your vision. Your machine.</p>
+      </div>
+      <div class="customize__layout">
+        <div class="customize__preview" data-reveal>
+          <div class="customize__car-wrap" id="customize-car-wrap">
+            <svg class="customize__car-svg" id="customize-car-svg" viewBox="0 0 900 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Same car shape, body fill changes -->
+              <ellipse cx="450" cy="340" rx="380" ry="22" fill="url(#cshadow)" opacity="0.4"/>
+              <path id="car-body" d="M80 280 Q90 280 100 270 L200 200 Q250 160 350 150 L560 148 Q660 150 720 200 L800 268 Q820 280 830 280 L850 280 Q860 285 855 295 L855 310 Q850 320 840 320 L80 320 Q68 320 65 308 L65 295 Q62 285 80 280Z" fill="#1a1a2e"/>
+              <path id="car-roof" d="M200 200 Q260 130 350 118 L560 116 Q650 118 720 200Z" fill="#12122a"/>
+              <path d="M220 200 Q270 140 350 128 L420 126 L420 200Z" fill="url(#cglassGrad)" opacity="0.7"/>
+              <path d="M490 126 L560 128 Q640 140 700 200 L490 200Z" fill="url(#cglassGrad)" opacity="0.7"/>
+              <rect x="428" y="128" width="55" height="70" rx="2" fill="url(#cglassGrad)" opacity="0.6"/>
+              <path d="M300 200 L300 310" stroke="#ffffff10" stroke-width="1.5"/>
+              <path d="M480 148 L480 310" stroke="#ffffff10" stroke-width="1.5"/>
+              <path d="M640 200 L640 310" stroke="#ffffff10" stroke-width="1.5"/>
+              <path d="M830 280 Q870 282 875 295 L875 310 Q872 320 858 322 L840 322" fill="#151520"/>
+              <path d="M80 278 Q60 278 58 288 L58 296 Q60 300 68 300 L80 300" fill="#ff2244" opacity="0.9" filter="url(#cglow)"/>
+              <ellipse cx="65" cy="289" rx="8" ry="6" fill="#ff2244" opacity="0.9" filter="url(#cglow)"/>
+              <path d="M840 278 Q870 278 872 288 L872 296 Q870 300 862 300 L840 300" fill="#002233"/>
+              <ellipse cx="855" cy="289" rx="8" ry="6" fill="#00d4ff" opacity="0.9" filter="url(#cglow)"/>
+              <!-- Wheels - changeable -->
+              <g id="wheel-front">
+                <circle cx="220" cy="322" r="58" fill="#0a0a0a" stroke="#333" stroke-width="3"/>
+                <circle cx="220" cy="322" r="46" fill="url(#cwheelGrad)" stroke="#555" stroke-width="2"/>
+                <circle cx="220" cy="322" r="30" fill="#111"/>
+                <circle cx="220" cy="322" r="8" fill="#888"/>
+                <line x1="220" y1="276" x2="220" y2="292" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+                <line x1="220" y1="352" x2="220" y2="368" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+                <line x1="174" y1="322" x2="190" y2="322" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+                <line x1="250" y1="322" x2="266" y2="322" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+                <line x1="187" y1="289" x2="199" y2="301" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+                <line x1="241" y1="343" x2="253" y2="355" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+                <line x1="187" y1="355" x2="199" y2="343" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+                <line x1="241" y1="301" x2="253" y2="289" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <g id="wheel-rear">
+                <circle cx="680" cy="322" r="58" fill="#0a0a0a" stroke="#333" stroke-width="3"/>
+                <circle cx="680" cy="322" r="46" fill="url(#cwheelGrad)" stroke="#555" stroke-width="2"/>
+                <circle cx="680" cy="322" r="30" fill="#111"/>
+                <circle cx="680" cy="322" r="8" fill="#888"/>
+                <line x1="680" y1="276" x2="680" y2="292" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+                <line x1="680" y1="352" x2="680" y2="368" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+                <line x1="634" y1="322" x2="650" y2="322" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+                <line x1="710" y1="322" x2="726" y2="322" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+                <line x1="647" y1="289" x2="659" y2="301" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+                <line x1="701" y1="343" x2="713" y2="355" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+                <line x1="647" y1="355" x2="659" y2="343" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+                <line x1="701" y1="301" x2="713" y2="289" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <path d="M100 250 L800 250" stroke="url(#caccentLine)" stroke-width="1.5" opacity="0.6"/>
+              <defs>
+                <radialGradient id="cshadow" cx="50%" cy="50%"><stop offset="0%" stop-color="#000" stop-opacity="0.8"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>
+                <linearGradient id="cglassGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00d4ff" stop-opacity="0.3"/><stop offset="100%" stop-color="#0066ff" stop-opacity="0.1"/></linearGradient>
+                <linearGradient id="cwheelGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#333"/><stop offset="100%" stop-color="#111"/></linearGradient>
+                <linearGradient id="caccentLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="transparent"/><stop offset="20%" stop-color="#00d4ff"/><stop offset="80%" stop-color="#00d4ff"/><stop offset="100%" stop-color="transparent"/></linearGradient>
+                <filter id="cglow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+            </svg>
+          </div>
+          <div class="customize__price-tag">
+            Estimated: <strong id="customize-total">$289,000</strong>
+          </div>
+        </div>
+
+        <div class="customize__controls glass-card" data-reveal>
+          <div class="customize__section">
+            <h3>Body Color</h3>
+            <div class="color-swatches" id="color-swatches">
+              <button class="swatch active" data-color="#1a1a2e" data-name="Midnight Black" style="background:#1a1a2e" title="Midnight Black"></button>
+              <button class="swatch" data-color="#c0392b" data-name="Crimson Fury" style="background:#c0392b" title="Crimson Fury"></button>
+              <button class="swatch" data-color="#1a3a5c" data-name="Deep Ocean" style="background:#1a3a5c" title="Deep Ocean"></button>
+              <button class="swatch" data-color="#2d5a27" data-name="Emerald Ghost" style="background:#2d5a27" title="Emerald Ghost"></button>
+              <button class="swatch" data-color="#e8e8e8" data-name="Arctic Pearl" style="background:#e8e8e8" title="Arctic Pearl"></button>
+              <button class="swatch" data-color="#8b6914" data-name="Gold Rush" style="background:#8b6914" title="Gold Rush"></button>
+              <button class="swatch" data-color="#4a0080" data-name="Ultraviolet" style="background:#4a0080" title="Ultraviolet"></button>
+              <button class="swatch" data-color="#c0c0c0" data-name="Liquid Silver" style="background:#c0c0c0" title="Liquid Silver"></button>
+            </div>
+            <div class="customize__color-name" id="color-name">Midnight Black</div>
+          </div>
+
+          <div class="customize__section">
+            <h3>Wheel Design</h3>
+            <div class="wheel-options" id="wheel-options">
+              <button class="wheel-opt active" data-wheel="standard" data-price="0">
+                <span class="wheel-opt__icon">◎</span>
+                <span>Standard</span>
+                <span class="wheel-opt__price">Included</span>
+              </button>
+              <button class="wheel-opt" data-wheel="sport" data-price="8000">
+                <span class="wheel-opt__icon">✦</span>
+                <span>Sport</span>
+                <span class="wheel-opt__price">+$8,000</span>
+              </button>
+              <button class="wheel-opt" data-wheel="track" data-price="15000">
+                <span class="wheel-opt__icon">⊕</span>
+                <span>Track</span>
+                <span class="wheel-opt__price">+$15,000</span>
+              </button>
+              <button class="wheel-opt" data-wheel="carbon" data-price="25000">
+                <span class="wheel-opt__icon">◈</span>
+                <span>Carbon</span>
+                <span class="wheel-opt__price">+$25,000</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="customize__section">
+            <h3>Performance Package</h3>
+            <div class="pkg-options" id="pkg-options">
+              <label class="pkg-item">
+                <input type="checkbox" data-price="35000" data-name="Stage 1 Tune"/>
+                <span class="pkg-item__check"></span>
+                <div class="pkg-item__info">
+                  <span class="pkg-item__name">Stage 1 Tune</span>
+                  <span class="pkg-item__desc">+150hp, optimized ECU</span>
+                </div>
+                <span class="pkg-item__price">+$35,000</span>
+              </label>
+              <label class="pkg-item">
+                <input type="checkbox" data-price="22000" data-name="Carbon Aero Kit"/>
+                <span class="pkg-item__check"></span>
+                <div class="pkg-item__info">
+                  <span class="pkg-item__name">Carbon Aero Kit</span>
+                  <span class="pkg-item__desc">Front splitter, rear wing</span>
+                </div>
+                <span class="pkg-item__price">+$22,000</span>
+              </label>
+              <label class="pkg-item">
+                <input type="checkbox" data-price="18000" data-name="Launch Control"/>
+                <span class="pkg-item__check"></span>
+                <div class="pkg-item__info">
+                  <span class="pkg-item__name">Launch Control</span>
+                  <span class="pkg-item__desc">0–60 in 0.8s mode</span>
+                </div>
+                <span class="pkg-item__price">+$18,000</span>
+              </label>
+              <label class="pkg-item">
+                <input type="checkbox" data-price="12000" data-name="Ceramic Brakes"/>
+                <span class="pkg-item__check"></span>
+                <div class="pkg-item__info">
+                  <span class="pkg-item__name">Ceramic Brakes</span>
+                  <span class="pkg-item__desc">Carbon ceramic rotors</span>
+                </div>
+                <span class="pkg-item__price">+$12,000</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="customize__section">
+            <h3>Interior Finish</h3>
+            <div class="interior-opts" id="interior-opts">
+              <button class="int-opt active" data-price="0" data-name="Obsidian Leather">
+                <span style="background:#111;border-radius:50%;width:20px;height:20px;display:inline-block;border:2px solid #555"></span>
+                <span>Obsidian</span>
+              </button>
+              <button class="int-opt" data-price="5000" data-name="Ivory Nappa">
+                <span style="background:#f5f0e8;border-radius:50%;width:20px;height:20px;display:inline-block;border:2px solid #ccc"></span>
+                <span>Ivory Nappa</span>
+              </button>
+              <button class="int-opt" data-price="8000" data-name="Cognac Alcantara">
+                <span style="background:#8B4513;border-radius:50%;width:20px;height:20px;display:inline-block;border:2px solid #666"></span>
+                <span>Cognac</span>
+              </button>
+              <button class="int-opt" data-price="12000" data-name="Carbon Fiber">
+                <span style="background:repeating-linear-gradient(45deg,#222,#222 2px,#333 2px,#333 4px);border-radius:50%;width:20px;height:20px;display:inline-block;border:2px solid #555"></span>
+                <span>Carbon</span>
+              </button>
+            </div>
+          </div>
+
+          <button class="btn btn--primary btn--full" id="customize-preorder-btn">
+            Configure & Pre-Order →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ PRE-ORDER ═══════════════════════ -->
+  <section id="preorder" class="section preorder">
+    <div class="container">
+      <div class="section__header" data-reveal>
+        <span class="section__tag">RESERVE YOURS</span>
+        <h2 class="section__title">Pre-Order</h2>
+        <p class="section__sub">Secure your place in automotive history</p>
+      </div>
+      <div class="preorder__layout">
+        <div class="preorder__info" data-reveal>
+          <div class="preorder__benefit glass-card">
+            <span class="preorder__benefit-icon">⚡</span>
+            <div>
+              <h4>Priority Delivery</h4>
+              <p>First in line for delivery when your model launches</p>
+            </div>
+          </div>
+          <div class="preorder__benefit glass-card">
+            <span class="preorder__benefit-icon">🔒</span>
+            <div>
+              <h4>Price Lock</h4>
+              <p>Lock in today's pricing regardless of future increases</p>
+            </div>
+          </div>
+          <div class="preorder__benefit glass-card">
+            <span class="preorder__benefit-icon">🎁</span>
+            <div>
+              <h4>Exclusive Bundle</h4>
+              <p>Pre-order clients receive complimentary accessories worth $15K</p>
+            </div>
+          </div>
+          <div class="preorder__benefit glass-card">
+            <span class="preorder__benefit-icon">↩</span>
+            <div>
+              <h4>Fully Refundable</h4>
+              <p>Cancel anytime before production begins, full refund guaranteed</p>
+            </div>
+          </div>
+        </div>
+        <div class="preorder__form-wrap glass-card" data-reveal>
+          <form id="preorder-form" class="preorder__form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="po-firstname">First Name</label>
+                <input type="text" id="po-firstname" name="firstname" placeholder="Elara" required />
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="po-lastname">Last Name</label>
+                <input type="text" id="po-lastname" name="lastname" placeholder="Voss" required />
+                <span class="form-error"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="po-email">Email Address</label>
+              <input type="email" id="po-email" name="email" placeholder="elara@luxauto.com" required />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="po-phone">Phone Number</label>
+              <input type="tel" id="po-phone" name="phone" placeholder="+1 555 000 0000" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="po-model">Select Model</label>
+                <select id="po-model" name="model" required>
+                  <option value="">Choose a model</option>
+                  <option value="apex-phantom">Apex Phantom X</option>
+                  <option value="vortex-zr">Vortex ZR-9</option>
+                  <option value="nova-ion">Nova Ion GT</option>
+                  <option value="eclipse-s">Eclipse Shadow S</option>
+                  <option value="apex-coupe">Apex Coupe RS</option>
+                  <option value="nova-suv">Nova Titan SUV</option>
+                </select>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="po-color">Color</label>
+                <select id="po-color" name="color">
+                  <option value="midnight-black">Midnight Black</option>
+                  <option value="crimson-fury">Crimson Fury</option>
+                  <option value="deep-ocean">Deep Ocean</option>
+                  <option value="arctic-pearl">Arctic Pearl</option>
+                  <option value="liquid-silver">Liquid Silver</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="po-package">Modification Package</label>
+              <select id="po-package" name="package">
+                <option value="none">No Package (Base)</option>
+                <option value="sport">Sport Package (+$35,000)</option>
+                <option value="performance">Performance Package (+$65,000)</option>
+                <option value="ultimate">Ultimate Edition (+$120,000)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="po-message">Additional Notes</label>
+              <textarea id="po-message" name="message" rows="3" placeholder="Any special requests or questions..."></textarea>
+            </div>
+            <div class="form-group form-group--check">
+              <label class="checkbox-label">
+                <input type="checkbox" id="po-terms" required />
+                <span class="checkbox-custom"></span>
+                I agree to the <a href="#">Terms & Conditions</a> and understand the refundable $5,000 deposit
+              </label>
+              <span class="form-error"></span>
+            </div>
+            <button type="submit" class="btn btn--primary btn--full btn--lg">
+              <span>Place Pre-Order — $5,000 Deposit</span>
+            </button>
+          </form>
+          <div id="preorder-success" class="preorder__success" style="display:none">
+            <div class="success__icon">✓</div>
+            <h3>Pre-Order Confirmed!</h3>
+            <p>Welcome to the LuxAuto family. Your reservation ID: <strong id="reservation-id"></strong></p>
+            <p>Our concierge team will contact you within 24 hours.</p>
+            <button class="btn btn--outline" id="preorder-reset">Order Another</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ ABOUT ═══════════════════════ -->
+  <section id="about" class="section about">
+    <div class="container">
+      <div class="about__layout">
+        <div class="about__content" data-reveal>
+          <span class="section__tag">OUR STORY</span>
+          <h2 class="section__title">Engineered<br/>in Obsession</h2>
+          <p>Founded in 2019 by a collective of aerospace engineers and automotive artists, LuxAuto exists at the intersection of raw performance and breathtaking design. We don't build cars — we craft experiences that redefine what movement means.</p>
+          <p>Every vehicle in our lineup undergoes 10,000+ hours of testing across three continents. From the Nürburgring to the Bonneville Salt Flats, we push until there's nothing left to push.</p>
+          <div class="about__stats">
+            <div class="about__stat glass-card">
+              <span class="about__stat-num" data-count="12" data-suffix="">0</span>
+              <span class="about__stat-label">World Records</span>
+            </div>
+            <div class="about__stat glass-card">
+              <span class="about__stat-num" data-count="4700" data-suffix="+">0</span>
+              <span class="about__stat-label">Cars Delivered</span>
+            </div>
+            <div class="about__stat glass-card">
+              <span class="about__stat-num" data-count="98" data-suffix="%">0%</span>
+              <span class="about__stat-label">Client Satisfaction</span>
+            </div>
+            <div class="about__stat glass-card">
+              <span class="about__stat-num" data-count="47" data-suffix="">0</span>
+              <span class="about__stat-label">Design Awards</span>
+            </div>
+          </div>
+        </div>
+        <div class="about__visual" data-reveal>
+          <div class="about__card-stack">
+            <div class="about__card glass-card about__card--1">
+              <div class="about__card-label">Top Speed</div>
+              <div class="about__card-value">250 mph</div>
+            </div>
+            <div class="about__card glass-card about__card--2">
+              <div class="about__card-label">0–60 Record</div>
+              <div class="about__card-value">0.8s</div>
+            </div>
+            <div class="about__card glass-card about__card--3">
+              <div class="about__card-label">Battery Range</div>
+              <div class="about__card-value">620 mi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ TESTIMONIALS ═══════════════════════ -->
+  <section id="testimonials" class="section testimonials">
+    <div class="container">
+      <div class="section__header" data-reveal>
+        <span class="section__tag">OWNERS SAY</span>
+        <h2 class="section__title">Beyond Expectations</h2>
+      </div>
+      <div class="testimonials__grid" id="testimonials-grid">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ CONTACT ═══════════════════════ -->
+  <section id="contact" class="section contact">
+    <div class="container">
+      <div class="section__header" data-reveal>
+        <span class="section__tag">GET IN TOUCH</span>
+        <h2 class="section__title">Let's Talk</h2>
+      </div>
+      <div class="contact__layout">
+        <div class="contact__form-wrap glass-card" data-reveal>
+          <form id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="c-name">Name</label>
+                <input type="text" id="c-name" placeholder="Your name" required />
+              </div>
+              <div class="form-group">
+                <label for="c-email">Email</label>
+                <input type="email" id="c-email" placeholder="your@email.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="c-subject">Subject</label>
+              <input type="text" id="c-subject" placeholder="How can we help?" />
+            </div>
+            <div class="form-group">
+              <label for="c-msg">Message</label>
+              <textarea id="c-msg" rows="5" placeholder="Tell us everything..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary btn--full">Send Message</button>
+          </form>
+          <div id="contact-success" class="preorder__success" style="display:none">
+            <div class="success__icon">✓</div>
+            <h3>Message Sent!</h3>
+            <p>Our team will respond within one business day.</p>
+          </div>
+        </div>
+        <div class="contact__info" data-reveal>
+          <div class="contact__detail glass-card">
+            <span class="contact__icon">📍</span>
+            <div>
+              <h4>Headquarters</h4>
+              <p>1 LuxAuto Blvd, Silicon Coast, CA 94025</p>
+            </div>
+          </div>
+          <div class="contact__detail glass-card">
+            <span class="contact__icon">📞</span>
+            <div>
+              <h4>Concierge Line</h4>
+              <p>+1 (800) LUX-AUTO</p>
+            </div>
+          </div>
+          <div class="contact__detail glass-card">
+            <span class="contact__icon">✉</span>
+            <div>
+              <h4>Email</h4>
+              <p>concierge@luxauto.io</p>
+            </div>
+          </div>
+          <div class="contact__map glass-card">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3168.6535!2d-122.0840!3d37.4220!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808fb5765f75f1b1%3A0x3ee19aefbb7e7be!2sSilicon+Valley!5e0!3m2!1sen!2sus!4v1"
+              width="100%" height="200" style="border:0;border-radius:12px;" allowfullscreen loading="lazy">
+            </iframe>
+          </div>
+          <div class="contact__socials">
+            <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+            <a href="#" class="social-link" aria-label="Instagram">◻</a>
+            <a href="#" class="social-link" aria-label="YouTube">▶</a>
+            <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <div class="footer__logo">LUX<span>AUTO</span></div>
+          <p>Redefining the boundaries of speed, luxury, and design since 2019.</p>
+          <div class="footer__newsletter">
+            <input type="email" placeholder="Your email address" id="newsletter-email" />
+            <button class="btn btn--primary btn--sm" id="newsletter-btn">Subscribe</button>
+          </div>
+        </div>
+        <div class="footer__links-wrap">
+          <div class="footer__col">
+            <h5>Models</h5>
+            <ul>
+              <li><a href="#collection">Apex Phantom</a></li>
+              <li><a href="#collection">Vortex ZR-9</a></li>
+              <li><a href="#collection">Nova Ion GT</a></li>
+              <li><a href="#collection">Eclipse Shadow</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h5>Company</h5>
+            <ul>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Press</a></li>
+              <li><a href="#">Investors</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h5>Support</h5>
+            <ul>
+              <li><a href="#contact">Contact</a></li>
+              <li><a href="#">Service Centers</a></li>
+              <li><a href="#">Warranty</a></li>
+              <li><a href="#">FAQ</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2025 LuxAuto, Inc. All rights reserved.</p>
+        <div class="footer__legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Settings</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════ FLOATING ACTIONS ═══════════════════════ -->
+  <div class="fab-group">
+    <button class="fab fab--main" id="fab-main" aria-label="Quick actions">+</button>
+    <div class="fab__options" id="fab-options">
+      <button class="fab fab--sm" onclick="document.getElementById('preorder').scrollIntoView({behavior:'smooth'})" title="Pre-Order">⚡</button>
+      <button class="fab fab--sm" id="fab-compare" title="Compare">⊕</button>
+      <button class="fab fab--sm" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ COMPARE DRAWER ═══════════════════════ -->
+  <div id="compare-drawer" class="compare-drawer">
+    <div class="compare-drawer__header">
+      <h3>Compare Cars (<span id="compare-num">0</span>/3)</h3>
+      <button id="compare-drawer-close">✕</button>
+    </div>
+    <div class="compare-drawer__slots" id="compare-slots"></div>
+    <button class="btn btn--primary btn--full" id="compare-now-btn" style="margin-top:12px" disabled>Compare Now</button>
+  </div>
+
+  <!-- Compare Full Modal -->
+  <div id="compare-modal" class="modal-overlay">
+    <div class="modal modal--wide">
+      <button id="compare-modal-close" class="modal__close">✕</button>
+      <h2 style="margin-bottom:24px;font-family:var(--font-display)">Car Comparison</h2>
+      <div id="compare-table-wrap"></div>
+    </div>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <div id="wishlist-drawer" class="compare-drawer" style="right:0;width:340px">
+    <div class="compare-drawer__header">
+      <h3>Wishlist (<span id="wishlist-num">0</span>)</h3>
+      <button id="wishlist-drawer-close">✕</button>
+    </div>
+    <div id="wishlist-items"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/slider.js"></script>
+  <script src="js/collection.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/customize.js"></script>
+  <script src="js/preorder.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

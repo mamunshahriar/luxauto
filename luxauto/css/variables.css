@@ -1,0 +1,77 @@
+/* ═══════════════════════════════════════════════════════
+   LUXAUTO — CSS VARIABLES & THEMING
+   ═══════════════════════════════════════════════════════ */
+
+:root {
+  /* Typography */
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Syne', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  /* Accent palette */
+  --accent: #00d4ff;
+  --accent-2: #0066ff;
+  --accent-glow: rgba(0, 212, 255, 0.35);
+  --accent-red: #ff2244;
+  --accent-gold: #f5c842;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-med: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 40px;
+
+  /* Glass */
+  --glass-bg: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.1);
+  --glass-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --glass-blur: blur(20px);
+}
+
+/* ── DARK THEME (default) ── */
+[data-theme="dark"] {
+  --bg-primary: #050508;
+  --bg-secondary: #0d0d12;
+  --bg-tertiary: #111118;
+  --bg-card: #12121a;
+
+  --text-primary: #f0f0f8;
+  --text-secondary: #9090aa;
+  --text-muted: #5a5a70;
+
+  --border: rgba(255,255,255,0.08);
+  --border-hover: rgba(0,212,255,0.4);
+
+  --navbar-bg: rgba(5,5,8,0.85);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.6);
+
+  --glass-bg: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.08);
+}
+
+/* ── LIGHT THEME ── */
+[data-theme="light"] {
+  --bg-primary: #f0f2f8;
+  --bg-secondary: #e8eaf4;
+  --bg-tertiary: #ffffff;
+  --bg-card: #ffffff;
+
+  --text-primary: #0a0a14;
+  --text-secondary: #404060;
+  --text-muted: #8080a0;
+
+  --border: rgba(0,0,0,0.08);
+  --border-hover: rgba(0,100,200,0.4);
+
+  --navbar-bg: rgba(240,242,248,0.9);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.1);
+
+  --glass-bg: rgba(255,255,255,0.6);
+  --glass-border: rgba(255,255,255,0.8);
+  --accent-glow: rgba(0, 100, 255, 0.2);
+}
